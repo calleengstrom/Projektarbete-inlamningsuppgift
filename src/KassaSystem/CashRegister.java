@@ -79,6 +79,7 @@ public class CashRegister implements ActionListener {
         receiptNo++;
         inputCount.setText("");
         inputProductName.setText("");
+        totalPris.setText("");
         // förslag på lösning till att rensar fönstret, ni får komma på andra sätt
         // också!
         // alternativ 1 - TIMER
@@ -204,8 +205,8 @@ public class CashRegister implements ActionListener {
             receipt.append("Total                                " + totalSumma + " SEK\n");
             receipt.append("---------------TACK FÖR DITT KÖP---------------\n");
             totalSumma = 0;
-            String sTotalSumma = Double.toString(totalSumma);
-            totalPris.setText("Total   :   " + sTotalSumma + "  SEK");
+            // String sTotalSumma = Double.toString(totalSumma);
+            // totalPris.setText("Total   :   " + sTotalSumma + "  SEK");
             startNewReceipt();
         });
 
@@ -342,8 +343,7 @@ public class CashRegister implements ActionListener {
                 + " =   " + total + " SEK\n" 
                 + "Moms                 " + count + " *     " + "12% =  " 
                 + String.format(" %.2f", (lastClickProduct.getPrice() * items * 0.12)) + " SEK\n\n";
-                String sTotalSumma = Double.toString(totalSumma);
-                totalPris.setText("Total   :       " + sTotalSumma + "  SEK\n");
+                totalSummaformat(totalSumma);
                 inputProductName.setText("");
                 lastClickProduct = null;
                 return finalText;
@@ -357,8 +357,7 @@ public class CashRegister implements ActionListener {
                 + " =   " + total + " SEK\n" 
                 + "Moms                 " + count + " *     " + "25% =  " 
                 + String.format(" %.2f", (lastClickProduct.getPrice() * items * 0.25)) + " SEK\n\n";
-                String sTotalSumma = Double.toString(totalSumma);
-                totalPris.setText("Total   :       " + sTotalSumma + "  SEK\n");
+                totalSummaformat(totalSumma);
                 inputProductName.setText("");
                 lastClickProduct = null;
                 return finalText;
@@ -366,7 +365,13 @@ public class CashRegister implements ActionListener {
           
         }
 
-        
+        private void totalSummaformat(double totalSumma){
+            String sTotalSumma = Double.toString(totalSumma);
+            totalPris.setText("Total   :       " + sTotalSumma + "  SEK\n");
+            
+
+        }
+
 
     @Override
     public void actionPerformed(ActionEvent e) {
