@@ -1,4 +1,4 @@
-package Testkassa;
+package KassaSystem;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -188,41 +188,7 @@ public class CashRegister implements ActionListener {
                 return;
             }
             receipt.append(receiptTextFormat(lastClickProduct.getName(), total));
-            // annars visar man nedanstående text
-            // receipt.append("Nu klickade man på add\n");
-            // if (lastClickProduct.getName().length() == 5) {
-            //     receipt.append(lastClickProduct.getName()
-            //             + "                " + count + " *     "
-            //             + lastClickProduct.getPrice()
-            //             + " =   " + total + " SEK\n"
-            //             + "Moms                " + count + "      "
-            //             + "12%    " + (lastClickProduct.getPrice() * items) * 0.12 + "SEK");
-            //     String sTotalSumma = Double.toString(totalSumma);
-            //     totalPris.setText("Total   :          " + sTotalSumma + "  SEK\n");
-            //     inputProductName.setText("");
-            //     lastClickProduct = null;
-            // } else if (lastClickProduct.getName().length() == 7) {
-            //     receipt.append(lastClickProduct.getName()
-            //             + "              " + count + " *     "
-            //             + lastClickProduct.getPrice()
-            //             + " =   " + total + " SEK\n");
-            //     String sTotalSumma = Double.toString(totalSumma);
-            //     totalPris.setText("Total   :   " + sTotalSumma + "  SEK");
-            //     inputProductName.setText("");
-            //     lastClickProduct = null;
-            // } else if (lastClickProduct.getName().length() == 4) {
-            //     receipt.append(lastClickProduct.getName()
-            //             + "                 " + count + " *     "
-            //             + lastClickProduct.getPrice()
-            //             + " =   " + total + " SEK\n");
-            //     String sTotalSumma = Double.toString(totalSumma);
-            //     totalPris.setText("Total   :   " + sTotalSumma + "  SEK");
-            //     inputProductName.setText("");
-
-            //     lastClickProduct = null;
-            // }
-            // removeButton.setText("Remove");
-            // removeButton.setBackground(Color.LIGHT_GRAY);
+ 
             addToReceiptButton.setText("Add");
             addToReceiptButton.setBackground(Color.cyan);
             remove = false;
@@ -319,7 +285,6 @@ public class CashRegister implements ActionListener {
         });
 
         panel.setBounds(0, 0, 600, 600);
-
         frame.add(panel);
     }
 
@@ -367,19 +332,19 @@ public class CashRegister implements ActionListener {
 
     }
 
-    
-
-    public String receiptTextFormat(String produktName, double total){
-        // total = total;
-        // produktName = produktName;
+    private String receiptTextFormat(String produktName, double total){
         String spaceInText = "                     ";
             for(int j =0 ; j < lastClickProduct.getName().length(); j++){
                 spaceInText = spaceInText.substring(1);   
             }
             String finalText = lastClickProduct.getName() + spaceInText +count+ " *     " + lastClickProduct.getPrice()
             + " =   " + total + " SEK\n" 
-            + "Moms                 " + count + " *    " + "12%    " 
-            + (lastClickProduct.getPrice() * items * 0.12) + " SEK\n";
+            + "Moms                 " + count + " *     " + "12% =  " 
+            + String.format(" %.2f", (lastClickProduct.getPrice() * items * 0.12)) + " SEK\n\n";
+            String sTotalSumma = Double.toString(totalSumma);
+            totalPris.setText("Total   :       " + sTotalSumma + "  SEK\n");
+            inputProductName.setText("");
+            lastClickProduct = null;
             return finalText;
           
         }

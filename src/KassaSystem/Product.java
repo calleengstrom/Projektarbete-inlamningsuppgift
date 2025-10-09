@@ -1,3 +1,4 @@
+package KassaSystem;
 
 
 public class Product {
