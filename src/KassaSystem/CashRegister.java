@@ -81,6 +81,9 @@ public class CashRegister implements ActionListener {
         inputCount.setText("");
         inputProductName.setText("");
         totalPris.setText("");
+        totalSumma = 0;
+        totalMomsHigh = 0;
+        totalMomsLow =0;
         // förslag på lösning till att rensar fönstret, ni får komma på andra sätt
         // också!
         // alternativ 1 - TIMER
@@ -186,12 +189,12 @@ public class CashRegister implements ActionListener {
             Double total = (double) lastClickProduct.getPrice() * Double.parseDouble(count);
             totalSumma = totalSumma + total;
             if (lastClickProduct.getMoms() == 0.25) {
-                Double moms = (double) lastClickProduct.getMoms() * Double.parseDouble(count);
+                Double moms = (double) lastClickProduct.getPrice() * Double.parseDouble(count) * lastClickProduct.getMoms();
                 totalMomsHigh = totalMomsHigh + moms;
                 
             }
             else{
-                Double moms = (double) lastClickProduct.getMoms() * Double.parseDouble(count);
+                Double moms = (double) lastClickProduct.getPrice() * Double.parseDouble(count) * lastClickProduct.getMoms();
                 totalMomsLow = totalMomsLow + moms;
             }
 
@@ -213,10 +216,10 @@ public class CashRegister implements ActionListener {
         payButton.addActionListener(event -> {
             receipt.append("\n");
             receipt.append("Total                                " + totalSumma + " SEK\n");
-            receipt.append("Total Moms   12%:                    " + totalMomsLow*100 + " SEK\n");
-            receipt.append("Total Moms   25%:                    " + totalMomsHigh*100 + " SEK\n");
+            receipt.append("Total Moms   12%:                    " + String.format("%.2f  SEK\n",totalMomsLow) );
+            receipt.append("Total Moms   25%:                    " + String.format("%.2f  SEK\n",totalMomsHigh) );
             receipt.append("---------------TACK FÖR DITT KÖP---------------\n");
-            totalSumma = 0;
+            
             startNewReceipt();
         });
 
