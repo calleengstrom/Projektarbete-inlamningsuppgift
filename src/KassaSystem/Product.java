@@ -5,8 +5,9 @@ public class Product {
 
     private String name;
     private int price;
-    private String typeOfProduct;
+    private double moms;
 
+    
     
     
     public String getName() {
@@ -21,18 +22,18 @@ public class Product {
         return price;
     }
     
-    public String getTypeOfProduct() {
-        return typeOfProduct;
-    }
-
-    public void setTypeOfProduct(String typeOfProduct) {
-        this.typeOfProduct = typeOfProduct;
-    }
+    
     public void setPrice(int price) {
         this.price = price;
     }
-
+    
+    public double getMoms() {
+        return moms;
+    }
+    
+    public void setMoms(double moms) {
+        this.moms = moms;
+    }
     
     
-
 }
