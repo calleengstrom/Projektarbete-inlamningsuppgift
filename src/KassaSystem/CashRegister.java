@@ -4,13 +4,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.FontFormatException;
-import java.awt.TextArea;
-import java.awt.Desktop.Action;
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
-
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -19,8 +13,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
-import javax.swing.JTextField;
-
 import java.awt.event.*;
 import java.time.LocalDateTime; // ++
 import java.time.format.DateTimeFormatter;
@@ -58,6 +50,7 @@ public class CashRegister implements ActionListener {
     Product yoghurt;
     Product lastClickProduct = null; // Denna kommer alltid att innehålla senaste klickade produkten
     double totalSumma = 0.0;
+    double totalMoms = 0.0;
     int receiptNo = 0;
     boolean remove = false;
 
@@ -115,31 +108,38 @@ public class CashRegister implements ActionListener {
         kaffe = new Product();
         kaffe.setName("Kaffe");
         kaffe.setPrice(20);
+        kaffe.setTypeOfProduct("Food");
         allProducts.add(kaffe);
 
         daim = new Product();
         daim.setName(("Daim"));
         daim.setPrice(10);
+        daim.setTypeOfProduct("Food");
         allProducts.add(daim);
 
         chips = new Product(); // ++
         chips.setName(("Chips"));
         chips.setPrice(25);
+        chips.setTypeOfProduct("Food");
         allProducts.add(chips); // ++
 
         nalle = new Product(); // ++
         nalle.setName(("Nalle"));
+        nalle.setTypeOfProduct("Item");
         nalle.setPrice(125);
+        
         allProducts.add(nalle); // ++
 
         läsk = new Product(); // ++
         läsk.setName(("Läsk"));
         läsk.setPrice(15);
+        läsk.setTypeOfProduct("Food");
         allProducts.add(läsk); // ++
 
         yoghurt = new Product(); // ++
         yoghurt.setName(("Yoghurt"));
         yoghurt.setPrice(20);
+        yoghurt.setTypeOfProduct("Food");
         allProducts.add(yoghurt); // ++
 
     }
@@ -187,7 +187,7 @@ public class CashRegister implements ActionListener {
             if (count.isEmpty()) {
                 return;
             }
-            receipt.append(receiptTextFormat(lastClickProduct.getName(), total));
+            receipt.append(receiptTextFormat(lastClickProduct.getTypeOfProduct(),total));
  
             addToReceiptButton.setText("Add");
             addToReceiptButton.setBackground(Color.cyan);
@@ -332,22 +332,41 @@ public class CashRegister implements ActionListener {
 
     }
 
-    private String receiptTextFormat(String produktName, double total){
+    private String receiptTextFormat(String typeOfProduct,double total){
         String spaceInText = "                     ";
-            for(int j =0 ; j < lastClickProduct.getName().length(); j++){
-                spaceInText = spaceInText.substring(1);   
+            if (typeOfProduct.equalsIgnoreCase("Food")) {
+                for(int j =0 ; j < lastClickProduct.getName().length(); j++){
+                    spaceInText = spaceInText.substring(1);   
+                }
+                String finalText = lastClickProduct.getName() + spaceInText +count+ " *     " + lastClickProduct.getPrice()
+                + " =   " + total + " SEK\n" 
+                + "Moms                 " + count + " *     " + "12% =  " 
+                + String.format(" %.2f", (lastClickProduct.getPrice() * items * 0.12)) + " SEK\n\n";
+                String sTotalSumma = Double.toString(totalSumma);
+                totalPris.setText("Total   :       " + sTotalSumma + "  SEK\n");
+                inputProductName.setText("");
+                lastClickProduct = null;
+                return finalText;
+                
             }
-            String finalText = lastClickProduct.getName() + spaceInText +count+ " *     " + lastClickProduct.getPrice()
-            + " =   " + total + " SEK\n" 
-            + "Moms                 " + count + " *     " + "12% =  " 
-            + String.format(" %.2f", (lastClickProduct.getPrice() * items * 0.12)) + " SEK\n\n";
-            String sTotalSumma = Double.toString(totalSumma);
-            totalPris.setText("Total   :       " + sTotalSumma + "  SEK\n");
-            inputProductName.setText("");
-            lastClickProduct = null;
-            return finalText;
+            else{
+                for(int j =0 ; j < lastClickProduct.getName().length(); j++){
+                    spaceInText = spaceInText.substring(1);   
+                }
+                String finalText = lastClickProduct.getName() + spaceInText +count+ " *     " + lastClickProduct.getPrice()
+                + " =   " + total + " SEK\n" 
+                + "Moms                 " + count + " *     " + "25% =  " 
+                + String.format(" %.2f", (lastClickProduct.getPrice() * items * 0.25)) + " SEK\n\n";
+                String sTotalSumma = Double.toString(totalSumma);
+                totalPris.setText("Total   :       " + sTotalSumma + "  SEK\n");
+                inputProductName.setText("");
+                lastClickProduct = null;
+                return finalText;
+            }
           
         }
+
+        
 
     @Override
     public void actionPerformed(ActionEvent e) {
