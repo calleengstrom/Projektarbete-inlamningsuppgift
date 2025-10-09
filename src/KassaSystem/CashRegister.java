@@ -50,7 +50,8 @@ public class CashRegister implements ActionListener {
     Product yoghurt;
     Product lastClickProduct = null; // Denna kommer alltid att innehålla senaste klickade produkten
     double totalSumma = 0.0;
-    double totalMoms = 0.0;
+    double totalMomsHigh = 0.0;
+    double totalMomsLow = 0.0;
     int receiptNo = 0;
     boolean remove = false;
 
@@ -184,6 +185,15 @@ public class CashRegister implements ActionListener {
             count = String.valueOf(items);
             Double total = (double) lastClickProduct.getPrice() * Double.parseDouble(count);
             totalSumma = totalSumma + total;
+            if (lastClickProduct.getMoms() == 0.25) {
+                Double moms = (double) lastClickProduct.getMoms() * Double.parseDouble(count);
+                totalMomsHigh = totalMomsHigh + moms;
+                
+            }
+            else{
+                Double moms = (double) lastClickProduct.getMoms() * Double.parseDouble(count);
+                totalMomsLow = totalMomsLow + moms;
+            }
 
             if (count.isEmpty()) {
                 return;
@@ -203,6 +213,8 @@ public class CashRegister implements ActionListener {
         payButton.addActionListener(event -> {
             receipt.append("\n");
             receipt.append("Total                                " + totalSumma + " SEK\n");
+            receipt.append("Total Moms   12%:                    " + totalMomsLow*100 + " SEK\n");
+            receipt.append("Total Moms   25%:                    " + totalMomsHigh*100 + " SEK\n");
             receipt.append("---------------TACK FÖR DITT KÖP---------------\n");
             totalSumma = 0;
             startNewReceipt();
