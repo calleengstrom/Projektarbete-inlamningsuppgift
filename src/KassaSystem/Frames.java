@@ -1,0 +1,122 @@
+package KassaSystem;
+
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.util.ArrayList;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import java.awt.event.*;
+import java.time.LocalDateTime; // ++
+import java.time.format.DateTimeFormatter;
+public class Frames {
+    JFrame frame;
+    JTextArea receipt;
+    JTextArea inputProductName;
+    JButton kaffeButton;
+    JButton nalleButton;
+    JButton läskButton;
+    JButton chipsButton;
+    JButton yoghurtButton;
+    JButton daimButton;
+    JButton removeButton;
+    JButton addToReceiptButton;
+    JButton payButton;
+    JLabel inputCount;
+    JLabel label;
+    JLabel totalPris;
+    
+    public Frames() {
+        frame = new JFrame("IOT25 POS");
+
+        createReceiptArea();
+        createQuickButtonsArea();
+        createAddArea();
+        // addProducts();
+
+        frame.getContentPane().setBackground(Color.BLACK);
+        frame.setSize(1000, 800);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLayout(null);
+        frame.setVisible(true);
+        frame.add(inputProductName);
+        frame.add(label);
+        frame.add(inputCount);
+        frame.add(totalPris);
+        frame.add(addToReceiptButton);
+        frame.add(payButton);
+    }
+    private void createReceiptArea() {
+        receipt = new JTextArea();
+        receipt.setSize(400, 400);
+        receipt.setLineWrap(true);
+        receipt.setEditable(false);
+        receipt.setVisible(true);
+        receipt.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
+
+        JScrollPane scroll = new JScrollPane(receipt);
+        scroll.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        scroll.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+        scroll.setBounds(600, 0, 400, 1000);
+
+        frame.add(scroll);
+    }
+
+     private void createQuickButtonsArea() {
+        JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEADING, 5, 5));
+        panel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        panel.setBackground(Color.green);
+        panel.setPreferredSize(new Dimension(600, 600));
+
+        removeButton = new JButton("Remove");
+        removeButton.setBounds(260, 640, 100, 50);
+        removeButton.setFont(new Font("Arial Black", Font.PLAIN, 14));
+        removeButton.setBackground(Color.orange);
+        panel.setBounds(0, 0, 600, 600);
+        frame.add(panel);
+        frame.add(removeButton);
+     }
+
+     
+
+     private void createAddArea() {
+
+        inputProductName = new JTextArea();
+        inputProductName.setBounds(20, 650, 150, 30);
+        inputProductName.setFont(new Font("Arial Black", Font.BOLD, 18));
+
+        label = new JLabel("Antal");
+        label.setBounds(190, 625, 300, 30);
+        label.setForeground(Color.WHITE);
+
+        inputCount = new JLabel();
+        inputCount.setBounds(185, 650, 50, 30);
+        inputCount.setFont(new Font("Arial Black", Font.BOLD, 18));
+        inputCount.setOpaque(true);
+        inputCount.setText("");
+
+        totalPris = new JLabel();
+        totalPris.setBounds(370, 605, 180, 30);
+        totalPris.setForeground(Color.BLACK);
+        totalPris.setBackground(Color.WHITE);
+        totalPris.setOpaque(true);
+        totalPris.setText("Total   :   ");
+        totalPris.setFont(new Font("Arial Black", Font.PLAIN, 14));
+
+        addToReceiptButton = new JButton("Add");
+        addToReceiptButton.setBounds(370, 640, 100, 50);
+        addToReceiptButton.setBackground(Color.cyan);
+        addToReceiptButton.setFont(new Font("Arial Black", Font.PLAIN, 14));
+
+        payButton = new JButton("Pay");
+        payButton.setBounds(480, 640, 70, 50);
+        payButton.setFont(new Font("Arial Black", Font.PLAIN, 14));
+     }
+}
