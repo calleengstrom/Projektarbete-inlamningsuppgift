@@ -23,7 +23,8 @@ public class CashRegister implements ActionListener {
     String fDateAndTime = dateAndTime.format(reFormatDateAndTime);
     int items = 0;
     String count = String.valueOf(items);
-    ArrayList<Product> allProducts = new ArrayList<>();
+    ProductDatabase productDatabase = new ProductDatabase();
+    ArrayList<Product> allProducts = productDatabase.getAllProducts();
 
     JFrame frame;
     JTextArea receipt;
@@ -42,12 +43,12 @@ public class CashRegister implements ActionListener {
     JLabel totalPris;
 
     // exempel på kaffe och daim
-    Product kaffe;
-    Product daim;
-    Product chips;
-    Product nalle;
-    Product läsk;
-    Product yoghurt;
+    // Product kaffe;
+    // Product daim;
+    // Product chips;
+    // Product nalle;
+    // Product läsk;
+    // Product yoghurt;
     Product lastClickProduct = null; // Denna kommer alltid att innehålla senaste klickade produkten
     double totalSumma = 0.0;
     double totalMomsHigh = 0.0;
@@ -61,7 +62,8 @@ public class CashRegister implements ActionListener {
         createReceiptArea();
         createQuickButtonsArea();
         createAddArea();
-        addProducts();
+        // addProducts();
+
         frame.getContentPane().setBackground(Color.BLACK);
         frame.setSize(1000, 800);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -109,45 +111,45 @@ public class CashRegister implements ActionListener {
     }
 
     // int receiptTotal = 0;
-    private void addProducts() {
-        kaffe = new Product();
-        kaffe.setName("Kaffe");
-        kaffe.setPrice(20);
-        kaffe.setMoms(0.12);
-        allProducts.add(kaffe);
+    // private void addProducts() {
+    //     kaffe = new Product();
+    //     kaffe.setName("Kaffe");
+    //     kaffe.setPrice(20);
+    //     kaffe.setMoms(0.12);
+    //     allProducts.add(kaffe);
 
-        daim = new Product();
-        daim.setName(("Daim"));
-        daim.setPrice(10);
-        daim.setMoms(0.12);
-        allProducts.add(daim);
+    //     daim = new Product();
+    //     daim.setName(("Daim"));
+    //     daim.setPrice(10);
+    //     daim.setMoms(0.12);
+    //     allProducts.add(daim);
 
-        chips = new Product(); // ++
-        chips.setName(("Chips"));
-        chips.setPrice(25);
-        chips.setMoms(0.12);
-        allProducts.add(chips); // ++
+    //     chips = new Product(); // ++
+    //     chips.setName(("Chips"));
+    //     chips.setPrice(25);
+    //     chips.setMoms(0.12);
+    //     allProducts.add(chips); // ++
 
-        nalle = new Product(); // ++
-        nalle.setName(("Nalle"));
-        nalle.setMoms(0.25);
-        nalle.setPrice(125);
+    //     nalle = new Product(); // ++
+    //     nalle.setName(("Nalle"));
+    //     nalle.setMoms(0.25);
+    //     nalle.setPrice(125);
 
-        allProducts.add(nalle); // ++
+    //     allProducts.add(nalle); // ++
 
-        läsk = new Product(); // ++
-        läsk.setName(("Läsk"));
-        läsk.setPrice(15);
-        läsk.setMoms(0.12);
-        allProducts.add(läsk); // ++
+    //     läsk = new Product(); // ++
+    //     läsk.setName(("Läsk"));
+    //     läsk.setPrice(15);
+    //     läsk.setMoms(0.12);
+    //     allProducts.add(läsk); // ++
 
-        yoghurt = new Product(); // ++
-        yoghurt.setName(("Yoghurt"));
-        yoghurt.setPrice(20);
-        yoghurt.setMoms(0.12);
-        allProducts.add(yoghurt); // ++
+    //     yoghurt = new Product(); // ++
+    //     yoghurt.setName(("Yoghurt"));
+    //     yoghurt.setPrice(20);
+    //     yoghurt.setMoms(0.12);
+    //     allProducts.add(yoghurt); // ++
 
-    }
+    // }
 
     private void createAddArea() {
 
@@ -188,6 +190,7 @@ public class CashRegister implements ActionListener {
             count = String.valueOf(items);
             Double total = (double) lastClickProduct.getPrice() * Double.parseDouble(count);
             totalSumma = totalSumma + total;
+            
             if (lastClickProduct.getMoms() == 0.25) {
                 Double moms = (double) lastClickProduct.getPrice() * Double.parseDouble(count) * lastClickProduct.getMoms();
                 totalMomsHigh = totalMomsHigh + moms;

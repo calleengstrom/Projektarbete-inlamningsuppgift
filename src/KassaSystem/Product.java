@@ -8,8 +8,6 @@ public class Product {
     private double moms;
 
     
-    
-    
     public String getName() {
         return name;
     }
@@ -35,5 +33,11 @@ public class Product {
         this.moms = moms;
     }
     
+    Product (String name, int price, double moms){
+        this.name = name;
+        this.price = price;
+        this.moms = moms;
+    }
+
     
 }
