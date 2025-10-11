@@ -115,56 +115,45 @@ public class CashRegister implements ActionListener {
     //     kaffe.setPrice(20);
     //     kaffe.setMoms(0.12);
     //     allProducts.add(kaffe);
-
     //     daim = new Product();
     //     daim.setName(("Daim"));
     //     daim.setPrice(10);
     //     daim.setMoms(0.12);
     //     allProducts.add(daim);
-
     //     chips = new Product(); // ++
     //     chips.setName(("Chips"));
     //     chips.setPrice(25);
     //     chips.setMoms(0.12);
     //     allProducts.add(chips); // ++
-
     //     nalle = new Product(); // ++
     //     nalle.setName(("Nalle"));
     //     nalle.setMoms(0.25);
     //     nalle.setPrice(125);
-
     //     allProducts.add(nalle); // ++
-
     //     läsk = new Product(); // ++
     //     läsk.setName(("Läsk"));
     //     läsk.setPrice(15);
     //     läsk.setMoms(0.12);
     //     allProducts.add(läsk); // ++
-
     //     yoghurt = new Product(); // ++
     //     yoghurt.setName(("Yoghurt"));
     //     yoghurt.setPrice(20);
     //     yoghurt.setMoms(0.12);
     //     allProducts.add(yoghurt); // ++
-
     // }
 
     // private void createAddArea() {
-
     //     inputProductName = new JTextArea();
     //     inputProductName.setBounds(20, 650, 150, 30);
     //     inputProductName.setFont(new Font("Arial Black", Font.BOLD, 18));
-
     //     label = new JLabel("Antal");
     //     label.setBounds(190, 625, 300, 30);
     //     label.setForeground(Color.WHITE);
-
     //     inputCount = new JLabel();
     //     inputCount.setBounds(185, 650, 50, 30);
     //     inputCount.setFont(new Font("Arial Black", Font.BOLD, 18));
     //     inputCount.setOpaque(true);
     //     inputCount.setText("");
-
     //     totalPris = new JLabel();
     //     totalPris.setBounds(370, 605, 180, 30);
     //     totalPris.setForeground(Color.BLACK);
@@ -172,7 +161,6 @@ public class CashRegister implements ActionListener {
     //     totalPris.setOpaque(true);
     //     totalPris.setText("Total   :   ");
     //     totalPris.setFont(new Font("Arial Black", Font.PLAIN, 14));
-
     //     addToReceiptButton = new JButton("Add");
     //     addToReceiptButton.setBounds(370, 640, 100, 50);
     //     addToReceiptButton.setBackground(Color.cyan);

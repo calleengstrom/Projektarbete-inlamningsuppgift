@@ -38,6 +38,6 @@ public class Product {
         this.price = price;
         this.moms = moms;
     }
-
     
+
 }

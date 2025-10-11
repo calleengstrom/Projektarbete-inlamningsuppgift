@@ -21,45 +21,7 @@ public class ProductDatabase {
         allProducts.add(läsk);
         allProducts.add(nalle);
     }
-        public ArrayList<Product> getAllProducts(){
-            return allProducts;
-        }
-        
-        // kaffe = new Product();
-        // kaffe.setName("Kaffe");
-        // kaffe.setPrice(20);
-        // kaffe.setMoms(0.12);
-        // allProducts.add(kaffe);
-
-        // daim = new Product();
-        // daim.setName(("Daim"));
-        // daim.setPrice(10);
-        // daim.setMoms(0.12);
-        // allProducts.add(daim);
-
-        // chips = new Product(); // ++
-        // chips.setName(("Chips"));
-        // chips.setPrice(25);
-        // chips.setMoms(0.12);
-        // allProducts.add(chips); // ++
-
-        // nalle = new Product(); // ++
-        // nalle.setName(("Nalle"));
-        // nalle.setMoms(0.25);
-        // nalle.setPrice(125);
-
-        // allProducts.add(nalle); // ++
-
-        // läsk = new Product(); // ++
-        // läsk.setName(("Läsk"));
-        // läsk.setPrice(15);
-        // läsk.setMoms(0.12);
-        // allProducts.add(läsk); // ++
-
-        // yoghurt = new Product(); // ++
-        // yoghurt.setName(("Yoghurt"));
-        // yoghurt.setPrice(20);
-        // yoghurt.setMoms(0.12);
-        // allProducts.add(yoghurt); // ++
 
 }
+        
+      
