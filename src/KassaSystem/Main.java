@@ -4,7 +4,7 @@ package KassaSystem;
 
 public class Main{
     public static void main(String[] args){
-        Frames display = new Frames();
+        CashRegister display = new CashRegister();
         // display.startNewReceipt();
     }
 }

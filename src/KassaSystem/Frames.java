@@ -17,29 +17,23 @@ import java.awt.event.*;
 import java.time.LocalDateTime; // ++
 import java.time.format.DateTimeFormatter;
 public class Frames  {
-JFrame frame;
-JTextArea receipt;
-JTextArea inputProductName;
-JButton kaffeButton;
-JButton nalleButton;
-JButton läskButton;
-JButton chipsButton;
-JButton yoghurtButton;
-JButton daimButton;
-JButton removeButton;
-JButton addToReceiptButton;
-JButton payButton;
-JLabel inputCount;
-JLabel label;
-JLabel totalPris;
+    JFrame frame;
+    JTextArea receipt;
+    JTextArea inputProductName;
+    JButton removeButton;
+    JButton addToReceiptButton;
+    JButton payButton;
+    JLabel inputCount;
+    JLabel label;
+    JLabel totalPris;
+    ArrayList<JButton> productButton = new ArrayList<>();
 
     
-    public Frames() {
+    public Frames(ArrayList<Product> productList) {
         frame = new JFrame("IOT25 POS");
         createReceiptArea();
-        createQuickButtonsArea();
+        createQuickButtonsArea(productList);
         createAddArea();
-        
 
         frame.getContentPane().setBackground(Color.BLACK);
         frame.setSize(1000, 800);
@@ -65,28 +59,26 @@ JLabel totalPris;
         scroll.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         scroll.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
         scroll.setBounds(600, 0, 400, 1000);
-
         frame.add(scroll);
     }
 
-     private void createQuickButtonsArea() {
+     private void createQuickButtonsArea(ArrayList<Product> productList) {
         ProductDatabase productDatabase = new ProductDatabase();
         productDatabase.addProducts();
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEADING, 5, 5));
         panel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
         panel.setBackground(Color.green);
         panel.setPreferredSize(new Dimension(600, 600));
-        
-        for (Product product : productDatabase.allProducts){
+
+        for (Product product : productList){
             JButton button = new JButton(product.getName());
+            productButton.add(button);
             panel.add(button);
             
         }
         panel.setBounds(0, 0, 600, 600);
         frame.add(panel);
-        }
-        
-        
+    }
         
         private void createAddArea() {
             
@@ -126,5 +118,6 @@ JLabel totalPris;
         removeButton.setFont(new Font("Arial Black", Font.PLAIN, 14));
         removeButton.setBackground(Color.orange);
         frame.add(removeButton);
+        
     }
 }
