@@ -9,10 +9,11 @@ public class ProductDatabase {
 
         Product kaffe = new Product("Kaffe", 20, 0.12);
         Product daim = new Product("Daim", 10, 0.12);
-        Product chips = new Product("Daim", 25, 0.12);
+        Product chips = new Product("Chips", 25, 0.12);
         Product yoghurt = new Product("Yoghurt", 20, 0.12);
         Product läsk = new Product("Läsk", 15, 0.12);
         Product nalle = new Product("Nalle", 125, 0.25);
+        Product påse = new Product("Påse", 3, 0.25);
         
         allProducts.add(kaffe);
         allProducts.add(daim);
@@ -20,6 +21,7 @@ public class ProductDatabase {
         allProducts.add(yoghurt);
         allProducts.add(läsk);
         allProducts.add(nalle);
+        allProducts.add(påse);
     }
 
 }

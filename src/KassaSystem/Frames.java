@@ -9,13 +9,9 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
-import java.awt.event.*;
-import java.time.LocalDateTime; // ++
-import java.time.format.DateTimeFormatter;
 public class Frames  {
     JFrame frame;
     JTextArea receipt;
