@@ -13,13 +13,15 @@ public class CashRegister implements ActionListener {
     LocalDateTime dateAndTime = LocalDateTime.now();
     DateTimeFormatter reFormatDateAndTime = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     String fDateAndTime = dateAndTime.format(reFormatDateAndTime);
-    int items = 0;
-    String count = String.valueOf(items);
     Frames frames;
     ProductDatabase productDatabase;
-
-    Product lastClickProduct = null; // Denna kommer alltid att innehålla senaste klickade produkten
+    Receipt receipt;
+    Product lastClickProduct = null;
+    int items = 0;
+    String count = String.valueOf(items);
+    double total = 0;
     double totalSumma = 0.0;
+    Double moms;
     double totalMomsHigh = 0.0;
     double totalMomsLow = 0.0;
     int receiptNo = 0;
@@ -29,6 +31,7 @@ public class CashRegister implements ActionListener {
         productDatabase = new ProductDatabase();
         productDatabase.addProducts();
         frames = new Frames(productDatabase.allProducts);
+        receipt = new Receipt();
         ArrayList<Product> productList = productDatabase.allProducts;
 
         for (int i = 0; i < frames.productButton.size(); i++) {
@@ -74,22 +77,22 @@ public class CashRegister implements ActionListener {
             if (!frames.inputProductName.getText().equals(produkt)) {
                 items = 0;
                 items--;
-                String count = String.valueOf(items); // xxxxxxx
+                count = String.valueOf(items); // xxxxxxx
                 frames.inputCount.setText(count);
             } else {
                 items--;
-                String count = String.valueOf(items); // xxxxxxx
+                count = String.valueOf(items); // xxxxxxx
                 frames.inputCount.setText(count);
             }
         } else {
             if (!frames.inputProductName.getText().equals(produkt)) {
                 items = 0;
                 items++;
-                String count = String.valueOf(items); // xxxxxxx
+                count = String.valueOf(items); // xxxxxxx
                 frames.inputCount.setText(count);
             } else {
                 items++;
-                String count = String.valueOf(items); // xxxxxxx
+                count = String.valueOf(items); // xxxxxxx
                 frames.inputCount.setText(count);
             }
         }
@@ -105,6 +108,7 @@ public class CashRegister implements ActionListener {
         totalSumma = 0;
         totalMomsHigh = 0;
         totalMomsLow = 0;
+        receipt.receiptRow.clear();
 
         JOptionPane.showMessageDialog(frames.frame, "Klicka för att starta nästa kvitto!");
         frames.receipt.setText("");
@@ -120,43 +124,33 @@ public class CashRegister implements ActionListener {
         if (lastClickProduct == null) {
             return;
         }
-        count = String.valueOf(items);
-        Double total = (double) lastClickProduct.getPrice() * Double.parseDouble(count);
+        
+        total = lastClickProduct.getPrice() * items;
         totalSumma = totalSumma + total;
+
+        receipt.addToReceiptRow(lastClickProduct.getName(),lastClickProduct.getPrice(),items,lastClickProduct.getMoms(),total);
+        frames.receipt.append(receipt.receiptRow.get(receipt.receiptRow.size()-1).toString());
+        
+        totalSummaformat(totalSumma);
+
+        frames.inputProductName.setText("");
         if (lastClickProduct.getMoms() == 0.25) {
-            Double moms = (double) lastClickProduct.getPrice() * Double.parseDouble(count) * lastClickProduct.getMoms();
+            moms = lastClickProduct.getPrice() * items * lastClickProduct.getMoms();
             totalMomsHigh = totalMomsHigh + moms;
         } else {
-            Double moms = (double) lastClickProduct.getPrice() * Double.parseDouble(count) * lastClickProduct.getMoms();
+            moms = lastClickProduct.getPrice() * items * lastClickProduct.getMoms();
             totalMomsLow = totalMomsLow + moms;
         }
         if (count.isEmpty()) {
             return;
         }
-        frames.receipt.append(receiptTextFormat(lastClickProduct.getMoms(), total));
+        lastClickProduct = null;
         frames.addToReceiptButton.setText("Add");
         frames.addToReceiptButton.setBackground(Color.cyan);
         remove = false;
-        count = String.valueOf(0);
-        frames.inputCount.setText(count); // xxxxxxx
+        frames.inputCount.setText(""); // xxxxxxx
     }
 
-    private String receiptTextFormat(double moms, double total) {
-        String spaceInText = "                     ";
-        for (int j = 0; j < lastClickProduct.getName().length(); j++) {
-            spaceInText = spaceInText.substring(1);
-        }
-        String finalText = lastClickProduct.getName() + spaceInText + count + " *     " + lastClickProduct.getPrice()
-                + " =   " + total + " SEK\n"
-                + "Moms                 " + count + " *     " + String.format("%.0f", lastClickProduct.getMoms() * 100)
-                + "% =  "
-                + String.format(" %.2f", (lastClickProduct.getPrice() * items * moms)) + " SEK\n\n";
-        totalSummaformat(totalSumma);
-        frames.inputProductName.setText("");
-        lastClickProduct = null;
-        return finalText;
-
-    }
 
     private void totalSummaformat(double totalSumma) {
         String sTotalSumma = Double.toString(totalSumma);
