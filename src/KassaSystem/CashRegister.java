@@ -6,41 +6,50 @@ import javax.swing.JOptionPane;
 import java.awt.event.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-
 public class CashRegister implements ActionListener {
+    //Hämtar lokal tid och gör om det till en String 
     LocalDateTime dateAndTime = LocalDateTime.now();
     DateTimeFormatter reFormatDateAndTime = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     String fDateAndTime = dateAndTime.format(reFormatDateAndTime);
+
+    Product lastClickProduct = null;
+    // Hämtar/deklarerar in dem andra klass-filerna 
     Frames frames;
     ProductDatabase productDatabase;
     Receipt receipt;
-    Product lastClickProduct = null;
+    // Decklarerar variablar
     int items = 0;
-    String count = String.valueOf(items);
+    String count;
     double total = 0;
-    double moms12 = 0;
-    double moms25 = 0;
-    double totalSum = 0.0;
-    double moms;
-    double totalMomsHigh = 0.0;
-    double totalMomsLow = 0.0;
+    double netto12 = 0;
+    double brutto12 =0;
+    double netto25 = 0;
+    double brutto25 =0;
+    double totalSum = 0;
+    double moms = 0;
+    double totalMomsHigh = 0;
+    double totalMomsLow = 0;
     int receiptNo = 0;
     boolean remove = false;
 
+    // "Huvud metod"
     public CashRegister() {
+        // Initierar dem andra klasserna
         productDatabase = new ProductDatabase();
-        productDatabase.addProducts();
-        frames = new Frames(productDatabase.allProducts);
+        productDatabase.addProducts(); //Lägg till produkter i produkt listan från konstruktorn
+        frames = new Frames(productDatabase.allProducts);  // Skickar listan till frames 
         receipt = new Receipt();
-        ArrayList<Product> productList = productDatabase.allProducts;
 
-        for (int i = 0; i < frames.productButton.size(); i++) {
-            frames.productButton.get(i);
-            Product currentProduct = productList.get(i);
+        ArrayList<Product> productList = productDatabase.allProducts; // Hämtar in listan "lokalt" i denna klass
+
+        // Skapar listners för knapparna från Frames
+        for (int i = 0; i < frames.productButton.size(); i++) { // For-loop för att skapa listners för varje "produkt knapp"
+            frames.productButton.get(i);                        
+            Product currentProduct = productList.get(i);        // Deklarerar varje produkt från listan utfrån dens index, från productList.
             frames.productButton.get(i).addActionListener(
                 event -> {
-                    productClicked(currentProduct);
-                });
+                    productClicked(currentProduct);             // När man klickar på knappen skickar den valda produkten till metoden som hanterar logiken.
+                });                                             // Gäller också knapparna under 
         }
         frames.removeButton.addActionListener(event -> {
             removeClicked(event);
@@ -52,108 +61,117 @@ public class CashRegister implements ActionListener {
             payButtonClicked();
         });
     }
-
-    private void productClicked(Product product) {
+    // Metod/logik för när man trycker på en produkt
+    private void productClicked(Product product) { 
         lastClickProduct = product;
-        increaseCount(product.getName());
-        frames.inputProductName.setText(product.getName());
+        increaseCount(product.getName());                       // Skickar vaidare produktens namn till metdon increaseCount
+        frames.inputProductName.setText(product.getName());     // Uppdaterar framens "Valda produkt" till vald produkt
     }
 
+    // Metod när man trycker på Remove, för att kunna ta bort / göra retur på produkter.
     private void removeClicked(ActionEvent event) {
-        if (!remove) {
-            if (event.getSource() == frames.removeButton) {
-                frames.addToReceiptButton.setText("Remove");
-                frames.addToReceiptButton.setBackground(Color.RED);
-                remove = true;
-            }
-        } else
-            return;
+        if (!remove) {                                        // Om remove är false
+            frames.addToReceiptButton.setText("Remove"); // Ändrar kanppen add till remove och byterr färg till röd
+            frames.addToReceiptButton.setBackground(Color.RED); 
+            frames.removeButton.setText("Retrun");       // Ändrar texten på remove knappen till Retrun, om man inte längre vill ta bort något
+            remove = true;                                    
+        } else{
+            frames.addToReceiptButton.setText("Add");    // Om man trycker på remove igen (retrun), återställs knapparna Remove/Add 
+            frames.addToReceiptButton.setBackground(Color.cyan);
+            frames.removeButton.setText("Remove");
+            remove = false;
+        }
+            
     }
-
+    // Metod när man trycker på add.
     private void addButtonClicked() {
         if (lastClickProduct == null || count.isEmpty()) {
             return;
         }
-        total = lastClickProduct.getPrice() * items;
-        totalSum = totalSum + total;
+        total = lastClickProduct.getPrice() * items; // Räknar ut kostnaden för vald produkt * antalet
+        totalSum = totalSum + total;                 // Räknar ut summan av ALLA produkter på hela kvittot
         receipt.addToReceiptRow(lastClickProduct.getName(), lastClickProduct.getPrice(), items,
                 lastClickProduct.getMoms(), total);
-        frames.receipt.append(receipt.receiptRow.get(receipt.receiptRow.size() - 1).toString());
-        totalSumformat(totalSum);
+        
+        // Hämtar det sista ("index") objektet (Produkten) från receiptRow
+        // "receipt.receiptRow.get(receipt.receiptRow.size()" - Hämtar hela listans längd (Tex om det bara finns 1 objekt hämtar den 1)
+        // eftersom java räknar listans första objektet som 0, när vi sen vill hämta det
+        // så behöver man plocka bort "- 1)" från size för att få det sista objektet
+        frames.receipt.append(receipt.receiptRow.get(receipt.receiptRow.size() - 1).toString()); 
+
+        totalSumformat(totalSum); // Skickar / uppdaterar Totalsumman 
+        countMoms();              // Kallar på metod för att räkna ut moms
         frames.inputProductName.setText("");
-        countMoms();
         lastClickProduct = null;
+        frames.removeButton.setText("Remove");          // Återställer knapparna Remove / Add efter man lagt till produkt till kvittot.
         frames.addToReceiptButton.setText("Add");
         frames.addToReceiptButton.setBackground(Color.cyan);
         remove = false;
-        frames.inputCount.setText(""); // xxxxxxx
+        frames.inputCount.setText(""); 
     }
-
-    private void payButtonClicked() {
-        if (receipt.receiptRow.isEmpty()) {
-            return;
+    
+    // Metod för att öka antalet / count för varje gång man trycker på en produkt
+    private void increaseCount(String product) { // Tar emot tryckt produkt
+        boolean checkProduct = frames.inputProductName.getText().equals(product); // Kollar om man trycker på samma produkt
+        if (!checkProduct) {     // Om man trycker på en annan produkt återställs counter
+            items = 0;
         }
-        frames.receipt.append("\n");
-        frames.receipt.append("Moms%          Moms          Netto         Brutto\n");
-        if (moms12 > 0) {
-            frames.receipt.append(" 12%          " + String.format("%.2f     ", totalMomsLow)
-                    + String.format("       %.2f", moms12 * 0.88) + String.format("        %.2f\n", moms12));
+        if (remove) { // Om remove är true (tryckt på remove) räknar den neråt för varje tryck
+            items--;
         }
-        if (moms25 > 0) {
-            frames.receipt.append(" 25%          " + String.format("%.2f     ", totalMomsHigh)
-                    + String.format("       %.2f", moms25 * 0.75) + String.format("       %.2f\n\n", moms25));
+        else{         // Annars räknar uppåt för varje tryck
+            items++;
         }
-        frames.receipt.append("Total  Ink moms:                          " + totalSum + " SEK\n");
-        frames.receipt.append("-----------------TACK FÖR DITT KÖP-----------------\n");
-        startNewReceipt();
-    };
-
-    private void increaseCount(String produkt) {
-        if (remove) {
-            if (!frames.inputProductName.getText().equals(produkt)) {
-                items = 0;
-                items--;
-                count = String.valueOf(items);
-                frames.inputCount.setText(count);
-            } else {
-                items--;
-                count = String.valueOf(items);
-                frames.inputCount.setText(count);
-            }
-        } else {
-            if (!frames.inputProductName.getText().equals(produkt)) {
-                items = 0;
-                items++;
-                count = String.valueOf(items);
-                frames.inputCount.setText(count);
-            } else {
-                items++;
-                count = String.valueOf(items);
-                frames.inputCount.setText(count);
-            }
-        }
+        count = String.valueOf(items);  // Konverterar "items (int) hur många gånger man tryckt"  till en String
+        frames.inputCount.setText(count);   // Uppdaterar countern i frames till hur många gånger man tryck (Antalet av produkten)
     }
-
+    
+    
+    // Metod för ändra totalsuman till en string, och uppdaterar frames till nya totalsumman
     private void totalSumformat(double totalSum) {
         String sTotalSum = Double.toString(totalSum);
         frames.totalPris.setText("Total   :       " + sTotalSum + "  SEK\n");
     }
-
+    
+    // Metod för att räkna ut moms
     private void countMoms() {
-        double productMoms = lastClickProduct.getMoms();
-        double priceSum = lastClickProduct.getPrice() * items;
-        double totalmoms = priceSum * productMoms;
-
-        moms = totalmoms;
-
-        if (productMoms == 0.25) {
-            totalMomsHigh += totalmoms;
-            moms25 += priceSum;
+        double productMoms = lastClickProduct.getMoms(); // Hämtar senaste tryckta produktens moms och deklaraear den till ny intern variabel
+        double priceSum = lastClickProduct.getPrice() * items; // Hämtar pris/totalen för senaste produktens, pris * antal
+        moms = priceSum * productMoms;  // Sparar och räknar ut kostanden ink moms för vald produkt
+        
+        
+        if (productMoms == 0.25) { // Om produktens moms är 25% 
+            totalMomsHigh += moms; // Sparar den totala summan av momsen för produkter med 25%
+            brutto25 += priceSum;    // Sparar den totla brutto kostnaden för alla produkter med 25% moms ()
+            netto25 = brutto25*0.75;    // Sparar netto kostnaden för alla produkter med 25% moms ()
         } else {
-            totalMomsLow += totalmoms;
-            moms12 += priceSum;
+            totalMomsLow += moms;       //Samma logik fast för produkter med 12% moms
+            brutto12 += priceSum;
+            netto12 = brutto12*0.88;
         }
     }
+    // Metod när man tryckt på Pay
+    private void payButtonClicked() {
+        if (receipt.receiptRow.isEmpty()) { // Om det inte finns något i Receiptrow, retrun;
+            return;
+        }
+        // Lägger till slutrad på kvittot med totla kostnaden, total moms, brutto/netto från båda moms-satserna
+        frames.receipt.append("\n");
+        frames.receipt.append("Moms%          Moms          Netto         Brutto\n");
+        if (netto12 > 0) {
+            frames.receipt.append(" 12%          " + String.format("%.2f     ", totalMomsLow)
+                    + String.format("       %.2f", netto12) + String.format("        %.2f\n", brutto12));
+        }
+        if (netto25 > 0) {
+            frames.receipt.append(" 25%          " + String.format("%.2f     ", totalMomsHigh)
+                    + String.format("       %.2f", netto25) + String.format("       %.2f\n\n", brutto25));
+        }
+        frames.receipt.append("Total  Ink moms:                          " + totalSum + " SEK\n\n");
+        frames.receipt.append("Kvittonummer: " + receiptNo + "        " + fDateAndTime + "\n"); // Flyttat Kvitto nummer och tid så den läggs till sist på kvittot. 
+        frames.receipt.append("------------------TACK FÖR DITT KÖP------------------\n");     // Mer logiskt och verklighets troget att det skriv ut när köpet är klart.
+        startNewReceipt(); // Nytt kvitto startas
+    };
+
 
     public void startNewReceipt() {
         lastClickProduct = null;
@@ -164,17 +182,17 @@ public class CashRegister implements ActionListener {
         totalSum = 0;
         totalMomsHigh = 0;
         totalMomsLow = 0;
-        moms12 = 0;
-        moms25 = 0;
+        netto12 = 0;
+        brutto12 =0;
+        netto25 = 0;
+        brutto25 =0;
         receipt.receiptRow.clear();
-
+        
         JOptionPane.showMessageDialog(frames.frame, "Klicka för att starta nästa kvitto!");
         frames.receipt.setText("");
-        frames.receipt.append("                     STEFANS SUPERSHOP\n");
+        frames.receipt.append("                   STEFANS SUPERSHOP\n");
         frames.receipt.append("----------------------------------------------------\n");
         frames.receipt.append("\n");
-        frames.receipt.append("Kvittonummer: " + receiptNo + "        " + fDateAndTime + "\n"); // ++
-
         frames.receipt.append("Vara              Antal     Pris       Total\n");
     }
 
