@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class ProductDatabase {
     ArrayList<Product> allProducts = new ArrayList<>();
-    
+    // Skapar och lägger till produkter/objekt till listan för "allProducts"
     public void addProducts() {
 
         Product kaffe = new Product("Kaffe", 20, 0.12);

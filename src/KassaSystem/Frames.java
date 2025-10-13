@@ -25,12 +25,13 @@ public class Frames  {
     ArrayList<JButton> productButton = new ArrayList<>();
 
     
-    public Frames(ArrayList<Product> productList) {
+    public Frames(ArrayList<Product> productList) { // Tar emot listan för alla produkter från CashRegister/ProductDatabase
         frame = new JFrame("IOT25 POS");
+                                                    // och kallar alla metoder för att skapa ytor/kanppar i frames, körs från CashRegister rad 40
         createReceiptArea();
         createQuickButtonsArea(productList);
         createAddArea();
-
+        // Skapar huvud fönstret
         frame.getContentPane().setBackground(Color.BLACK);
         frame.setSize(1000, 800);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -43,6 +44,8 @@ public class Frames  {
         frame.add(addToReceiptButton);
         frame.add(payButton);
     }
+
+    // Skapar kvitto delen
     private void createReceiptArea() {
         receipt = new JTextArea();
         receipt.setSize(400, 400);
@@ -57,16 +60,15 @@ public class Frames  {
         scroll.setBounds(600, 0, 400, 1000);
         frame.add(scroll);
     }
-
-     private void createQuickButtonsArea(ArrayList<Product> productList) {
-        ProductDatabase productDatabase = new ProductDatabase();
-        productDatabase.addProducts();
+    
+    // Skapar ytan och knappar för alla produkter
+    private void createQuickButtonsArea(ArrayList<Product> productList) { // Hämtar in listan för alla produkter 
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEADING, 5, 5));
         panel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
         panel.setBackground(Color.green);
         panel.setPreferredSize(new Dimension(600, 600));
 
-        for (Product product : productList){
+        for (Product product : productList){                    // For each loop som skapar alla knappar till frame
             JButton button = new JButton(product.getName());
             productButton.add(button);
             panel.add(button);
@@ -76,6 +78,7 @@ public class Frames  {
         frame.add(panel);
     }
         
+        //Skapar ytor/labels och knapparna för "AddArea" dvs nedersta delan
         private void createAddArea() {
             
         inputProductName = new JTextArea();

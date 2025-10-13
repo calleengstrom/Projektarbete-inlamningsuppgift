@@ -3,13 +3,15 @@ package KassaSystem;
 import java.util.ArrayList;
 
 public class Receipt {
+    // Lista för att spara objekt/kvittorad
     ArrayList<ReceiptRow> receiptRow = new ArrayList<>();
 
+    // Tar in varibalrna och lägger till objektet(kvitto rad) receiptRow
     public void addToReceiptRow(String product, int price, int items, double moms, double total) {
-        ReceiptRow row = new ReceiptRow(product, price, items, moms, total);
-        receiptRow.add(row);
+        ReceiptRow row = new ReceiptRow(product, price, items, moms, total); // Skapar ett objekt för kvitto raden
+        receiptRow.add(row); // Lägger till objektet i listan receiptRow
     }
-
+    // Intansvariablar för att skapa "objekt" / kvittorad
     public class ReceiptRow {
         private String product;
         private int price;
@@ -17,6 +19,7 @@ public class Receipt {
         private double moms;
         private double total;
 
+        // Konstruktor för ReceiptRow
         ReceiptRow(String product, int price, int items, double moms, double total) {
             this.product = product;
             this.price = price;
@@ -25,13 +28,14 @@ public class Receipt {
             this.total = total;
         }
 
+        // Omvandlar objektet till en string, för att skriva ut den på kvitto-fönstret
         @Override
         public String toString() {
-            String spaceInText = "                     ";
+            String spaceInText = "                     ";  // Skapar mellanrum mellan produkt och antal för att få en snyggare utskrift
             for (int j = 0; j < product.length(); j++) {
-                spaceInText = spaceInText.substring(1);
-            }
-
+                spaceInText = spaceInText.substring(1); // Tarbort mellanrum beroende på hur långt produktens namn är. Så avstånd alltid är lika 
+            }                                                      
+            // Sammanställer texten med alla variablar och retunerar den till kvitto-fönstret
             String finalText = product + spaceInText + items + " *     " + price
                     + "        " + total + " SEK\n"
                     + "Moms                 " + items + " *     " + String.format("%.0f", moms * 100)
