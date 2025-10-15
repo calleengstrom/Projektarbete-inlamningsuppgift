@@ -7,10 +7,6 @@ import java.awt.event.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 public class CashRegister implements ActionListener {
-    //Hämtar lokal tid och gör om det till en String 
-    LocalDateTime dateAndTime = LocalDateTime.now();
-    DateTimeFormatter reFormatDateAndTime = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-    String fDateAndTime = dateAndTime.format(reFormatDateAndTime);
 
     Product lastClickProduct = null;
     // Hämtar/deklarerar in dem andra klass-filerna 
@@ -44,9 +40,9 @@ public class CashRegister implements ActionListener {
 
         // Skapar listners för knapparna från Frames
         for (int i = 0; i < frames.productButton.size(); i++) { // For-loop för att skapa listners för varje "produkt knapp"
-            frames.productButton.get(i);                        
+            frames.productButton.get(i);                        // Hämtar varje produkt "index ifrån listan"
             Product currentProduct = productList.get(i);        // Deklarerar varje produkt från listan utfrån dens index, från productList.
-            frames.productButton.get(i).addActionListener(
+            frames.productButton.get(i).addActionListener(      // Ger vatje knapp/produkt en listner
                 event -> {
                     productClicked(currentProduct);             // När man klickar på knappen skickar den valda produkten till metoden som hanterar logiken.
                 });                                             // Gäller också knapparna under 
@@ -127,7 +123,6 @@ public class CashRegister implements ActionListener {
         frames.inputCount.setText(count);   // Uppdaterar countern i frames till hur många gånger man tryck (Antalet av produkten)
     }
     
-    
     // Metod för ändra totalsuman till en string, och uppdaterar frames till nya totalsumman
     private void totalSumformat(double totalSum) {
         String sTotalSum = Double.toString(totalSum);
@@ -153,6 +148,7 @@ public class CashRegister implements ActionListener {
     }
     // Metod när man tryckt på Pay
     private void payButtonClicked() {
+        String fDateAndTime = getTime();
         if (receipt.receiptRow.isEmpty()) { // Om det inte finns något i Receiptrow, return;
             return;
         }
@@ -173,6 +169,13 @@ public class CashRegister implements ActionListener {
         startNewReceipt(); // Nytt kvitto startas
     };
 
+    //Hämtar lokal tid och gör om det till en String 
+    private String getTime(){
+        LocalDateTime dateAndTime = LocalDateTime.now();
+        DateTimeFormatter reFormatDateAndTime = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        String fDateAndTime = dateAndTime.format(reFormatDateAndTime);
+        return fDateAndTime;
+    }
 
     public void startNewReceipt() {
         lastClickProduct = null;
