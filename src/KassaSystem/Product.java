@@ -28,7 +28,6 @@ public class Product {
     public void setMoms(double moms) {
         this.moms = moms;
     }
-    
     // Konstruktor för att skapa produkter
     Product (String name, int price, double moms){
         this.name = name;
