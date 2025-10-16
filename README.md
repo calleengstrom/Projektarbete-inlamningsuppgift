@@ -13,3 +13,29 @@ Den tar även hand om alla "integrationer" på GUI'n. Dvs vad som händer när m
 Methods tar hand om den övergribande logiken, funktioner / metoder, variablar och gör alla uträckningar som sedan skickas vidare till de andra klasserna
 
 Receipt ansvarar för att skapa själva kvittot, att skapa alla kvitto rader samt att spara dem i en kvitto lista (Receiptrow)
+
+
+
+Kvittonummer ska räknas upp, datum och tid ska vara aktuella vid kvittostart (första produkten som ”Add”-as)
+Har lagt till det i slutet av kvittot istället. Då det när mer likt verkligenheten, man får tid för när kvittot/köpet slutfördes inte på börjades.
+
+
+Total på kvittot ska uppdateras varje gång man lägger till en produkt:
+
+Har lagt till en ruta intill Add/Pay där hela tiden den nuvarande totalen uppdateras. 
+Även här mer verklighets troget, (Jobbat i butik på olika ställen sammanlagt över 7 år) 
+*skulle kunna lägga till det på kvittot istället och ta bort den raden för varje ny produkt som läggs till och skriva ut den igen fast uppdaterad total.
+förbätterings-potensial ha en ruta för aktuella momsen
+
+
+OOP – jag vill se Receipt class med List<ReceiptRow>
+Så som programmet körs nu så sparas hela kvittot, allt från Start text "Stefans Supershop" , alla tillagda produkter och slut rad med alla totalkostander och välkommen åter text, samt "Skrivs ut i terminalen" -> "fysikt kvitto som skrivs ut"
+
+Hämta produkter från en FIL, och antalet knappar osv ska ju skapas dynamiskt utifrån filen 
+Alla produkter hämtas från en txt fil i ProductDatabase och skapas dynamiskt efter den i frames.
+
+
+skriva ut MOMS enl (japp alla produkter ska ha en MOMSSATS property, ex 12 eller 25% ) etc
+check
+
+
