@@ -1,7 +1,7 @@
 
 ## Folder Structure
 
-Frames tillhandahåller allt som gäller GUI, skapar frame, labels och diverse ytor
+Frames tillhandahåller allt som gäller GUI, skapar frame, labels knappar och diverse ytor
 
 Product / ProductDatabase tar hand om att skapa alla produkter 
 
