@@ -43,5 +43,6 @@ public class ProductDatabase {
       // eachVariable    Index 0      index 1     index 2
       //                {"Kaffe",      "20",    "0.12"}
       
-      // For-each-loopen går igenom varje rad (eachProduct) i listan, delar raden i eachVariable och deklarerar name = eachVariable[0], price = eachVariable[1], moms = eachVariable[2] för varje produkt
+      // For-each-loopen går igenom varje rad (eachProduct) i listan, delar raden i eachVariable 
+      // och deklarerar name = eachVariable[0], price = eachVariable[1], moms = eachVariable[2] för varje produkt
 

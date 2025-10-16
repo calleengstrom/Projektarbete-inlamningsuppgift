@@ -49,8 +49,15 @@ public class CashRegister implements ActionListener {
     // Metod/logik för när man trycker på en produkt
     private void productClicked(Product product) { 
         lastClickProduct = product;
-        frames.inputProductName.setText(product.getName());     // Uppdaterar framens "Valda produkt" till vald produkt
-        methods.increaseCount(product.getName());                       // Skickar vaidare produktens namn till metdon increaseCount
+        if (!product.getName().equalsIgnoreCase("Töm")) {
+            methods.increaseCount(product.getName());                       // Skickar vaidare produktens namn till metdon increaseCount
+            frames.inputProductName.setText(product.getName());     // Uppdaterar framens "Valda produkt" till vald produkt
+        }
+        else{
+            lastClickProduct = null;
+            frames.inputCount.setText("");
+            frames.inputProductName.setText("");
+        }
     }
 
     // Metod när man trycker på Remove, för att kunna ta bort / göra retur på produkter.
@@ -73,27 +80,30 @@ public class CashRegister implements ActionListener {
         if (lastClickProduct == null || methods.count.isEmpty()) {
             return;
         }
-        methods.total = lastClickProduct.getPrice() * methods.items; // Räknar ut kostnaden för vald produkt * antalet
-        methods.totalSum = methods.totalSum + methods.total;                 // Räknar ut summan av ALLA produkter på hela kvittot
-        // Skickar variablarna till Receipt konstruktron, Namn, Pris, antal/count, moms och total
-        receipt.addToReceiptRow(lastClickProduct.getName(), lastClickProduct.getPrice(), methods.items, 
-                lastClickProduct.getMoms(), methods.total);
-        
-        // Hämtar det sista ("index") objektet (Produkten) från receiptRow
-        // "receipt.receiptRow.get(receipt.receiptRow.size()" - Hämtar hela listans längd (Tex om det bara finns 1 objekt hämtar den 1)
-        // eftersom java räknar listans första objektet som 0, när vi sen vill hämta det
-        // så behöver man plocka bort "- 1)" från size för att få det sista objektet
-        frames.receipt.append(receipt.receiptRowList.get(receipt.receiptRowList.size() - 1).toString()); 
+        else{
 
-        methods.totalSumformat(methods.totalSum); // Skickar / uppdaterar Totalsumman 
-        methods.countMoms();              // Kallar på metod för att räkna ut moms
-        frames.inputProductName.setText("");
-        lastClickProduct = null;
-        frames.removeButton.setText("Remove");          // Återställer knapparna Remove / Add efter man lagt till produkt till kvittot.
-        frames.addToReceiptButton.setText("Add");
-        frames.addToReceiptButton.setBackground(Color.cyan);
-        remove = false;
-        frames.inputCount.setText(""); 
+            methods.total = lastClickProduct.getPrice() * methods.items; // Räknar ut kostnaden för vald produkt * antalet
+            methods.totalSum = methods.totalSum + methods.total;                 // Räknar ut summan av ALLA produkter på hela kvittot
+            // Skickar variablarna till Receipt konstruktron, Namn, Pris, antal/count, moms och total
+            receipt.addToReceiptRow(lastClickProduct.getName(), lastClickProduct.getPrice(), methods.items, 
+            lastClickProduct.getMoms(), methods.total);
+            
+            // Hämtar det sista ("index") objektet (Produkten) från receiptRow
+            // "receipt.receiptRow.get(receipt.receiptRow.size()" - Hämtar hela listans längd (Tex om det bara finns 1 objekt hämtar den 1)
+            // eftersom java räknar listans första objektet som 0, när vi sen vill hämta det
+            // så behöver man plocka bort "- 1)" från size för att få det sista objektet
+            frames.receipt.append(receipt.receiptRowList.get(receipt.receiptRowList.size() - 1).toString()); 
+            
+            methods.totalSumformat(methods.totalSum); // Skickar / uppdaterar Totalsumman 
+            methods.countMoms();              // Kallar på metod för att räkna ut moms
+            frames.inputProductName.setText("");
+            lastClickProduct = null;
+            frames.removeButton.setText("Remove");          // Återställer knapparna Remove / Add efter man lagt till produkt till kvittot.
+            frames.addToReceiptButton.setText("Add");
+            frames.addToReceiptButton.setBackground(Color.cyan);
+            remove = false;
+            frames.inputCount.setText(""); 
+        }
     }
     
     private void payButtonClicked() {

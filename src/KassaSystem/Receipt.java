@@ -7,8 +7,9 @@ public class Receipt {
     ArrayList<ReceiptRow> receiptRowList = new ArrayList<>();
 
     public void newReceiptMessage(String newReceiptMessage){
-    receiptRowList.add(new ReceiptRow(newReceiptMessage));
+        receiptRowList.add(new ReceiptRow(newReceiptMessage));
     }
+
     public void endReceiptText (String endReceiptText){
         receiptRowList.add(new ReceiptRow(endReceiptText));
     }
@@ -36,8 +37,8 @@ public class Receipt {
             this.total = total;
         }
         // Konstruktor för 
-        ReceiptRow(String welcomeMessage){
-            this.product = welcomeMessage;
+        ReceiptRow(String startAndEndText){
+            this.product = startAndEndText;
             
         }
 

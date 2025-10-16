@@ -31,20 +31,20 @@ public class Methods {
     }
 
     protected void increaseCount(String product) { // Tar emot tryckt produkt
+        boolean checkProduct = frames.inputProductName.getText().equals(product); // Kollar om man trycker på samma produkt
+        
+        if (!checkProduct) { // Om man trycker på en annan produkt återställs counter
+            items = 0;
+        }
+        if (remove) { // Om remove är true (tryckt på remove) räknar den neråt för varje tryck
+            items--;
+        } else { // Annars räknar uppåt för varje tryck
+            items++;
+        }
+        count = String.valueOf(items); // Konverterar "items (int) hur många gånger man tryckt" till en String
+        frames.inputCount.setText(count); // Uppdaterar countern i frames till hur många gånger man tryck (Antalet av
+        // produkten)
         if (!product.equalsIgnoreCase("Töm")) {
-            boolean checkProduct = frames.inputProductName.getText().equals(product); // Kollar om man trycker på samma produkt
-            
-            if (!checkProduct) { // Om man trycker på en annan produkt återställs counter
-                items = 0;
-            }
-            if (remove) { // Om remove är true (tryckt på remove) räknar den neråt för varje tryck
-                items--;
-            } else { // Annars räknar uppåt för varje tryck
-                items++;
-            }
-            count = String.valueOf(items); // Konverterar "items (int) hur många gånger man tryckt" till en String
-            frames.inputCount.setText(count); // Uppdaterar countern i frames till hur många gånger man tryck (Antalet av
-            // produkten)
         }
         else{
             items = 0;
@@ -102,7 +102,7 @@ public class Methods {
         for (int i = 0; i < receipt.receiptRowList.size(); i ++){
         System.out.println(receipt.receiptRowList.get(i));
         }
-        receipt.receiptRowList.clear(); // Tömmer receiptRow för att spara data minne. I ett verkligt scenario hade man -
+        receipt.receiptRowList.clear(); // Tömmer receiptRow för att spara data minne. I ett verkligt scenario hade man
                                         // skickat det till en databas först, för att lagra alla kvitton.
 
         JOptionPane.showMessageDialog(frames.frame, "Klicka för att starta nästa kvitto!");
