@@ -40,7 +40,7 @@ check
 
 
 
-Övrig förbättring-potensial 
+**Övrig förbättring-potensial** 
 Lägga till "Töm" knappen nere vid Pay / Add / Remove
 Lägga till en knappt för att helt tömma / avbryta nuvarande kvitto
 
