@@ -1,18 +1,13 @@
-## Getting Started
-
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
 
 ## Folder Structure
 
-The workspace contains two folders by default, where:
+Frames tillhandahåller allt som gäller GUI, skapar frame, labels och diverse ytor
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+Product / ProductDatabase tar hand om att skapa alla produkter 
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+Cashregister skulle man kunna kalla kärnan i programmet. Först och främst initierar/startar den alla andra klasser
+Den tar även hand om alla "integrationer" på GUI'n. Dvs vad som händer när man trycker på "X , Y , Z"
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+Methods tar hand om den övergribande logiken, funktioner / metoder, variablar och gör alla uträckningar som sedan skickas vidare till de andra klasserna
 
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+Receipt ansvarar för att skapa själva kvittot, att skapa alla kvitto rader samt att spara dem i en kvitto lista (Receiptrow)

@@ -21,8 +21,8 @@ public class Methods {
     double moms = 0;
     double totalMomsHigh = 0;
     double totalMomsLow = 0;
-    int receiptNo = 1;
-    boolean remove = false;
+    int receiptNo = 0;
+    // boolean remove = false;
 
     protected Methods(CashRegister cashRegister) {
         this.cashRegister = cashRegister;
@@ -30,7 +30,7 @@ public class Methods {
         this.receipt = cashRegister.receipt;
     }
 
-    protected void increaseCount(String product) { // Tar emot tryckt produkt
+    protected void increaseCount(String product, boolean remove) { // Tar emot tryckt produkt
         boolean checkProduct = frames.inputProductName.getText().equals(product); // Kollar om man trycker på samma produkt
         
         if (!checkProduct) { // Om man trycker på en annan produkt återställs counter

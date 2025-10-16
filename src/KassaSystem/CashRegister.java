@@ -9,13 +9,12 @@ import java.awt.event.*;
 public class CashRegister implements ActionListener {
 
     Product lastClickProduct = null;
-    // Hämtar/deklarerar in dem andra klass-filerna 
+    // Hämtar/refererar till dem andra klass-filerna 
     Frames frames;
     ProductDatabase productDatabase;
     Receipt receipt;
     Methods methods;
     // Decklarerar variablar
-  
     boolean remove = false;
 
     // "Huvud metod och konstrutor"
@@ -25,7 +24,8 @@ public class CashRegister implements ActionListener {
         productDatabase.addProducts(); //Lägg till produkter i produkt listan från konstruktorn i ProductDatabase / Product
         frames = new Frames(productDatabase.allProducts);  // Skickar listan till frames 
         receipt = new Receipt();
-        methods = new Methods(this);
+        methods = new Methods(this); // Skickar / kopplar ihop Cashregister och methods så methods "tar emot" lastClickProduct och listners
+        methods.startNewReceipt();
 
         ArrayList<Product> productList = productDatabase.allProducts; // Hämtar in listan "lokalt" i denna klass
 
@@ -52,7 +52,7 @@ public class CashRegister implements ActionListener {
     private void productClicked(Product product) { 
         lastClickProduct = product;
         if (!product.getName().equalsIgnoreCase("Töm")) {
-            methods.increaseCount(product.getName());                       // Skickar vaidare produktens namn till metdon increaseCount
+            methods.increaseCount(product.getName(),remove);                       // Skickar vaidare produktens namn till metdon increaseCount
             frames.inputProductName.setText(product.getName());     // Uppdaterar framens "Valda produkt" till vald produkt
         }
         else{
@@ -68,12 +68,12 @@ public class CashRegister implements ActionListener {
             frames.addToReceiptButton.setText("Remove"); // Ändrar kanppen add till remove och byterr färg till röd
             frames.addToReceiptButton.setBackground(Color.RED); 
             frames.removeButton.setText("Return");       // Ändrar texten på remove knappen till Return, om man vill åter gå till add
-            methods.remove = true;                                    
+            remove = true;                                    
         } else{
             frames.addToReceiptButton.setText("Add");    // Om man trycker på remove igen (nu return), återställs knapparna Remove/Add 
             frames.addToReceiptButton.setBackground(Color.cyan);
             frames.removeButton.setText("Remove");
-            methods.remove = false;
+            remove = false;
         }
             
     }
@@ -86,7 +86,7 @@ public class CashRegister implements ActionListener {
             try {
                Integer.parseInt(frames.inputCount.getText()); // Kollar så det är siffror i antal
             }
-            catch(NumberFormatException error){ // Är det inte det kommer ett popup fönster som beh användaren mata in antal
+            catch(NumberFormatException error){ // Är det inte det kommer ett popup fönster som ber användaren mata in antal
                 JOptionPane.showMessageDialog(frames.frame, "Du behöver ange siffra i anatl!");
                 frames.inputCount.setText("");
                 return;
@@ -112,7 +112,7 @@ public class CashRegister implements ActionListener {
             frames.removeButton.setText("Remove");          // Återställer knapparna Remove / Add efter man lagt till produkt till kvittot.
             frames.addToReceiptButton.setText("Add");
             frames.addToReceiptButton.setBackground(Color.cyan);
-            methods.remove = false;
+            remove = false;
             frames.inputCount.setText(""); 
         }
     }
