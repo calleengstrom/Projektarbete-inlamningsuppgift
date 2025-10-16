@@ -19,9 +19,9 @@ public class Frames  {
     JButton removeButton;
     JButton addToReceiptButton;
     JButton payButton;
-    JLabel inputCount;
+    JTextArea inputCount;
     JLabel label;
-    JLabel totalPris;
+    JLabel totalPrice;
     ArrayList<JButton> productButton = new ArrayList<>();
 
     
@@ -40,7 +40,7 @@ public class Frames  {
         frame.add(inputProductName);
         frame.add(label);
         frame.add(inputCount);
-        frame.add(totalPris);
+        frame.add(totalPrice);
         frame.add(addToReceiptButton);
         frame.add(payButton);
     }
@@ -89,19 +89,19 @@ public class Frames  {
         label.setBounds(190, 625, 300, 30);
         label.setForeground(Color.WHITE);
         
-        inputCount = new JLabel();
+        inputCount = new JTextArea();
         inputCount.setBounds(185, 650, 50, 30);
         inputCount.setFont(new Font("Arial Black", Font.BOLD, 18));
         inputCount.setOpaque(true);
         inputCount.setText("");
         
-        totalPris = new JLabel();
-        totalPris.setBounds(370, 605, 180, 30);
-        totalPris.setForeground(Color.BLACK);
-        totalPris.setBackground(Color.WHITE);
-        totalPris.setOpaque(true);
-        totalPris.setText("Total   :   ");
-        totalPris.setFont(new Font("Arial Black", Font.PLAIN, 14));
+        totalPrice = new JLabel();
+        totalPrice.setBounds(370, 605, 180, 30);
+        totalPrice.setForeground(Color.BLACK);
+        totalPrice.setBackground(Color.WHITE);
+        totalPrice.setOpaque(true);
+        totalPrice.setText("Total   :   ");
+        totalPrice.setFont(new Font("Arial Black", Font.PLAIN, 14));
         
         addToReceiptButton = new JButton("Add");
         addToReceiptButton.setBounds(370, 640, 100, 50);

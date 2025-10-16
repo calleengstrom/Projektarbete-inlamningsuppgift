@@ -42,8 +42,7 @@ public class Methods {
             items++;
         }
         count = String.valueOf(items); // Konverterar "items (int) hur många gånger man tryckt" till en String
-        frames.inputCount.setText(count); // Uppdaterar countern i frames till hur många gånger man tryck (Antalet av
-        // produkten)
+        frames.inputCount.setText(count); // Uppdaterar countern i frames till hur många gånger man tryck (Antalet av  produkten)
         if (!product.equalsIgnoreCase("Töm")) {
         }
         else{
@@ -51,11 +50,12 @@ public class Methods {
             frames.inputProductName.setText("");
             frames.inputCount.setText("");
         }
+        
     }
 
-    protected void totalSumformat(double totalSum) {
+    protected void totalSumformat(double totalSum) {  // Gör om totalsum till en string
         String sTotalSum = Double.toString(totalSum);
-        frames.totalPris.setText("Total   :       " + sTotalSum + "  SEK\n");
+        frames.totalPrice.setText("Total   :       " + sTotalSum + "  SEK\n");
     }
 
     // Metod för att räkna ut moms
@@ -91,7 +91,7 @@ public class Methods {
         // Nollställer alla variablar
         frames.inputCount.setText("");
         frames.inputProductName.setText("");
-        frames.totalPris.setText("");
+        frames.totalPrice.setText("");
         totalSum = 0;
         totalMomsHigh = 0;
         totalMomsLow = 0;
@@ -99,7 +99,7 @@ public class Methods {
         brutto12 = 0;
         netto25 = 0;
         brutto25 = 0;
-        for (int i = 0; i < receipt.receiptRowList.size(); i ++){
+        for (int i = 0; i < receipt.receiptRowList.size(); i ++){  // Kvittot "skrivt ut" i terminalen.
         System.out.println(receipt.receiptRowList.get(i));
         }
         receipt.receiptRowList.clear(); // Tömmer receiptRow för att spara data minne. I ett verkligt scenario hade man
@@ -117,7 +117,7 @@ public class Methods {
 
     protected void endReceipt() {
         String fDateAndTime = getTime();
-        String endReceiptText = "\n"
+        String endReceiptText = "\n" // Lägger till slutrad på kvittot med totla kostnaden, total moms, brutto/netto från båda moms-satserna
                 + "Moms%          Moms          Netto         Brutto \n"
                 + " 12%          " + String.format("%.2f     ", totalMomsLow)
                 + String.format("       %.2f", netto12)
@@ -126,24 +126,9 @@ public class Methods {
                 + String.format("       %.2f", netto25)
                 + String.format("       %.2f\n\n", brutto25)
                 + "Total  Ink moms:                          " + totalSum + " SEK\n\n"
-                + "Kvittonummer: " + receiptNo + "        " + fDateAndTime + "\n"
-                + "------------------TACK FÖR DITT KÖP------------------\n";
+                + "Kvittonummer: " + receiptNo + "        " + fDateAndTime + "\n" // Flyttat Kvitto nummer och tid så den läggs till sist på kvittot.
+                + "------------------TACK FÖR DITT KÖP------------------\n";      // Mer logiskt och verklighetstroget att det skriv ut när köpet är klart
         receipt.endReceiptText(endReceiptText);
-        frames.receipt.append(endReceiptText);
-
-        // Lägger till slutrad på kvittot med totla kostnaden, total moms, brutto/netto
-        // från båda moms-satserna
-        // Flyttat
-        // Kvitto nummer
-        // och tid så
-        // den läggs
-        // till sist på
-        // kvittot.
-        // Mer logiskt och verklighets
-        // troget att det skriv ut när
-        // köpet är klart.
+        frames.receipt.append(endReceiptText);        
     }
-
-    
-
 }
