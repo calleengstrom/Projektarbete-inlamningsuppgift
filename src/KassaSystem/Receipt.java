@@ -5,9 +5,12 @@ import java.util.ArrayList;
 public class Receipt {
     // Lista för att spara objekt/kvittorad
     ArrayList<ReceiptRow> receiptRowList = new ArrayList<>();
+
     public void newReceiptMessage(String newReceiptMessage){
     receiptRowList.add(new ReceiptRow(newReceiptMessage));
-    
+    }
+    public void endReceiptText (String endReceiptText){
+        receiptRowList.add(new ReceiptRow(endReceiptText));
     }
 
     // Tar in varibalrna och lägger till objektet(kvitto rad) receiptRow
@@ -15,6 +18,7 @@ public class Receipt {
         ReceiptRow row = new ReceiptRow(product, price, items, moms, total); // Skapar ett objekt för kvitto raden
         receiptRowList.add(row); // Lägger till objektet i listan receiptRow
     }
+
     // Intansvariablar för att skapa "objekt" / kvittorad
     public class ReceiptRow {
         private String product;
@@ -31,7 +35,7 @@ public class Receipt {
             this.moms = moms;
             this.total = total;
         }
-
+        // Konstruktor för 
         ReceiptRow(String welcomeMessage){
             this.product = welcomeMessage;
             

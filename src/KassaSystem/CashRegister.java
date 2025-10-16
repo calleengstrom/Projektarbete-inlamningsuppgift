@@ -2,10 +2,8 @@ package KassaSystem;
 
 import java.awt.Color;
 import java.util.ArrayList;
-import javax.swing.JOptionPane;
 import java.awt.event.*;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
+
 public class CashRegister implements ActionListener {
 
     Product lastClickProduct = null;
@@ -51,8 +49,8 @@ public class CashRegister implements ActionListener {
     // Metod/logik för när man trycker på en produkt
     private void productClicked(Product product) { 
         lastClickProduct = product;
-        methods.increaseCount(product.getName());                       // Skickar vaidare produktens namn till metdon increaseCount
         frames.inputProductName.setText(product.getName());     // Uppdaterar framens "Valda produkt" till vald produkt
+        methods.increaseCount(product.getName());                       // Skickar vaidare produktens namn till metdon increaseCount
     }
 
     // Metod när man trycker på Remove, för att kunna ta bort / göra retur på produkter.
@@ -99,40 +97,42 @@ public class CashRegister implements ActionListener {
     }
     
     private void payButtonClicked() {
-        String fDateAndTime = getTime();
         if (methods.totalSum == 0) { // Om det inte finns något i Receiptrow, return;
             return;
         }
-        // Lägger till slutrad på kvittot med totla kostnaden, total moms, brutto/netto från båda moms-satserna
-        frames.receipt.append("\n");
-        frames.receipt.append("Moms%          Moms          Netto         Brutto\n");
-        if (methods.netto12 > 0) {
-            frames.receipt.append(" 12%          " + String.format("%.2f     ", methods.totalMomsLow)
-                    + String.format("       %.2f", methods.netto12) + String.format("        %.2f\n", methods.brutto12));
-        }
-        if (methods.netto25 > 0) {
-            frames.receipt.append(" 25%          " + String.format("%.2f     ", methods.totalMomsHigh)
-                    + String.format("       %.2f", methods.netto25) + String.format("       %.2f\n\n", methods.brutto25));
-        }
-        frames.receipt.append("Total  Ink moms:                          " + methods.totalSum + " SEK\n\n");
-        frames.receipt.append("Kvittonummer: " + methods.receiptNo + "        " + fDateAndTime + "\n"); // Flyttat Kvitto nummer och tid så den läggs till sist på kvittot. 
-        frames.receipt.append("------------------TACK FÖR DITT KÖP------------------\n");   // Mer logiskt och verklighets troget att det skriv ut när köpet är klart.
+        methods.endReceipt();
         methods.startNewReceipt(); // Nytt kvitto startas
     };
     
-    private String getTime(){
-        LocalDateTime dateAndTime = LocalDateTime.now();
-        DateTimeFormatter reFormatDateAndTime = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        String fDateAndTime = dateAndTime.format(reFormatDateAndTime);
-        return fDateAndTime;
-    }
-
     @Override
     public void actionPerformed(ActionEvent e) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
     }
 }
+
+    // String fDateAndTime = getTime();
+    //     if (methods.totalSum == 0) { // Om det inte finns något i Receiptrow, return;
+    //         return;
+    //     }
+    //     // Lägger till slutrad på kvittot med totla kostnaden, total moms, brutto/netto från båda moms-satserna
+    //     frames.receipt.append("\n");
+    //     frames.receipt.append("Moms%          Moms          Netto         Brutto\n");
+    //     if (methods.netto12 > 0) {
+    //         frames.receipt.append(" 12%          " + String.format("%.2f     ", methods.totalMomsLow)
+    //                 + String.format("       %.2f", methods.netto12) + String.format("        %.2f\n", methods.brutto12));
+    //     }
+    //     if (methods.netto25 > 0) {
+    //         frames.receipt.append(" 25%          " + String.format("%.2f     ", methods.totalMomsHigh)
+    //                 + String.format("       %.2f", methods.netto25) + String.format("       %.2f\n\n", methods.brutto25));
+    //     }
+    //     frames.receipt.append("Total  Ink moms:                          " + methods.totalSum + " SEK\n\n");
+    //     frames.receipt.append("Kvittonummer: " + methods.receiptNo + "        " + fDateAndTime + "\n"); // Flyttat Kvitto nummer och tid så den läggs till sist på kvittot. 
+    //     frames.receipt.append("------------------TACK FÖR DITT KÖP------------------\n");   // Mer logiskt och verklighets troget att det skriv ut när köpet är klart.
+    //     methods.startNewReceipt(); // Nytt kvitto startas
+    // };
+
+
 
     // Metod för att öka antalet / count för varje gång man trycker på en produkt
     // private void increaseCount(String product) { // Tar emot tryckt produkt
