@@ -39,3 +39,37 @@ skriva ut MOMS enl (japp alla produkter ska ha en MOMSSATS property, ex 12 eller
 check
 
 
+
+Övrig förbättring-potensial 
+Lägga till "Töm" knappen nere vid Pay / Add / Remove
+Lägga till en knappt för att helt tömma / avbryta nuvarande kvitto
+
+Snygga till utskrift för raderna på kvittot tex:
+Vara              Antal     Pris       Total
+
+Nalle                1 *     125         125.0 SEK
+Moms                 1 *     25%        31,25 SEK
+
+Yoghurt              1 *     20         20.0 SEK
+Moms                 1 *     12%        2,40 SEK
+
+Moms%          Moms          Netto         Brutto
+ 12%          2,40            17,60        20,00
+ 25%          31,25            93,75       125,00
+
+Så ut skriften istället blir så här:
+Vara              Antal     Pris       Total
+
+Nalle                1 *     125        125.0 SEK
+Moms                 1 *     25%        31,25 SEK
+
+
+Yoghurt              1 *     20         20.0 SEK
+Moms                 1 *     12%        2,40 SEK
+
+
+
+Moms%          Moms          Netto         Brutto
+ 12%          2,40            17,60        20,00
+ 25%          31,25           93,75        125,00
+

@@ -55,7 +55,7 @@ public class Receipt {
             }                                                      
             // Sammanställer texten med alla variablar och retunerar den till kvitto-fönstret
             String finalText = product + spaceInText + items + " *     " + price
-                    + "        " + total + " SEK\n"
+                    + "         " + total + " SEK\n"
                     + "Moms                 " + items + " *     " + String.format("%.0f", moms * 100)
                     + "%     "
                     + String.format("   %.2f", (price * items * moms)) + " SEK\n\n";
