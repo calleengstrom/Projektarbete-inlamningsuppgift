@@ -5,7 +5,7 @@ import java.time.format.DateTimeFormatter;
 import javax.swing.JOptionPane;
 
 public class Methods {
-    // Hämtar dem andra klasserna
+    // Hämtar/refererar till dem andra klasserna
     CashRegister cashRegister;
     Frames frames;
     Receipt receipt;
@@ -22,7 +22,7 @@ public class Methods {
     double totalMomsHigh = 0;
     double totalMomsLow = 0;
     int receiptNo = 0;
-    // boolean remove = false;
+  
 
     protected Methods(CashRegister cashRegister) {
         this.cashRegister = cashRegister;
@@ -61,7 +61,7 @@ public class Methods {
     // Metod för att räkna ut moms
     protected void countMoms() {
         double productMoms = cashRegister.lastClickProduct.getMoms(); // Hämtar senaste tryckta produktens moms och
-                                                                      // deklaraear den till ny intern variabel
+                                                                      // deklarerar den till ny intern variabel - pricesum
         double priceSum = cashRegister.lastClickProduct.getPrice() * items; // Hämtar pris/totalen för senaste
                                                                             // produktens, pris * antal
         moms = priceSum * productMoms; // Sparar och räknar ut moms-kostanden för vald produkt
@@ -102,7 +102,7 @@ public class Methods {
         for (int i = 0; i < receipt.receiptRowList.size(); i ++){  // Kvittot "skrivt ut" i terminalen.
         System.out.println(receipt.receiptRowList.get(i));
         }
-        receipt.receiptRowList.clear(); // Tömmer receiptRow för att spara data minne. I ett verkligt scenario hade man
+        receipt.receiptRowList.clear(); // Tömmer receiptRow för så dem inte ligger kvar i minnet. I ett verkligt scenario hade man
                                         // skickat det till en databas först, för att lagra alla kvitton.
 
         JOptionPane.showMessageDialog(frames.frame, "Klicka för att starta nästa kvitto!");

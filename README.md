@@ -1,6 +1,8 @@
 
 ## Folder Structure
 
+Main startar hela programmet
+
 Frames tillhandahåller allt som gäller GUI, skapar frame, labels knappar och diverse ytor
 
 Product / ProductDatabase tar hand om att skapa alla produkter 

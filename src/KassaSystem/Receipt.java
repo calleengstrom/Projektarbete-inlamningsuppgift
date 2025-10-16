@@ -36,7 +36,7 @@ public class Receipt {
             this.moms = moms;
             this.total = total;
         }
-        // Konstruktor för 
+        // Konstruktor för kvittots start- och sluttext
         ReceiptRow(String startAndEndText){
             this.product = startAndEndText;
             
