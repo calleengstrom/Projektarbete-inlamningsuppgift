@@ -15,7 +15,7 @@ Methods tar hand om den övergribande logiken, funktioner / metoder, variablar o
 Receipt ansvarar för att skapa själva kvittot, att skapa alla kvitto rader samt att spara dem i en kvitto lista (Receiptrow)
 
 
-
+**VG krav**
 Kvittonummer ska räknas upp, datum och tid ska vara aktuella vid kvittostart (första produkten som ”Add”-as)
 Har lagt till det i slutet av kvittot istället. Då det när mer likt verkligenheten, man får tid för när kvittot/köpet slutfördes inte på börjades.
 
