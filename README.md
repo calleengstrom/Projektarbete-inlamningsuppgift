@@ -16,11 +16,11 @@ Receipt ansvarar för att skapa själva kvittot, att skapa alla kvitto rader sam
 
 
 **VG krav**
-Kvittonummer ska räknas upp, datum och tid ska vara aktuella vid kvittostart (första produkten som ”Add”-as)
+**Kvittonummer ska räknas upp, datum och tid ska vara aktuella vid kvittostart (första produkten som ”Add”-as)**
 Har lagt till det i slutet av kvittot istället. Då det när mer likt verkligenheten, man får tid för när kvittot/köpet slutfördes inte på börjades.
 
 
-Total på kvittot ska uppdateras varje gång man lägger till en produkt:
+**Total på kvittot ska uppdateras varje gång man lägger till en produkt:**
 
 Har lagt till en ruta intill Add/Pay där hela tiden den nuvarande totalen uppdateras. 
 Även här mer verklighets troget, (Jobbat i butik på olika ställen sammanlagt över 7 år) 
@@ -28,14 +28,14 @@ Har lagt till en ruta intill Add/Pay där hela tiden den nuvarande totalen uppda
 förbätterings-potensial ha en ruta för aktuella momsen
 
 
-OOP – jag vill se Receipt class med List<ReceiptRow>
+**OOP – jag vill se Receipt class med List<ReceiptRow>**
 Så som programmet körs nu så sparas hela kvittot, allt från Start text "Stefans Supershop" , alla tillagda produkter och slut rad med alla totalkostander och välkommen åter text, samt "Skrivs ut i terminalen" -> "fysikt kvitto som skrivs ut"
 
-Hämta produkter från en FIL, och antalet knappar osv ska ju skapas dynamiskt utifrån filen 
+**Hämta produkter från en FIL, och antalet knappar osv ska ju skapas dynamiskt utifrån filen** 
 Alla produkter hämtas från en txt fil i ProductDatabase och skapas dynamiskt efter den i frames.
 
 
-skriva ut MOMS enl (japp alla produkter ska ha en MOMSSATS property, ex 12 eller 25% ) etc
+**skriva ut MOMS enl (japp alla produkter ska ha en MOMSSATS property, ex 12 eller 25% ) etc**
 check
 
 
