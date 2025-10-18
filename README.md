@@ -41,6 +41,7 @@ check
 
 
 **Övrig förbättring-potensial** 
+"private void addButtonClicked()" har lite väl mycket logik, flytta ur en del till en egen metod
 Lägga till "Töm" knappen nere vid Pay / Add / Remove
 Lägga till en knappt för att helt tömma / avbryta nuvarande kvitto
 

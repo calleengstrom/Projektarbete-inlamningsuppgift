@@ -15,7 +15,7 @@ import javax.swing.JTextArea;
 public class Frames  {
     JFrame frame;
     JTextArea receipt;
-    JTextArea inputProductName;
+    JLabel inputProductName;
     JButton removeButton;
     JButton addToReceiptButton;
     JButton payButton;
@@ -81,9 +81,10 @@ public class Frames  {
         //Skapar ytor/labels och knapparna för "AddArea" dvs nedersta delan
         private void createAddArea() {
             
-        inputProductName = new JTextArea();
+        inputProductName = new JLabel();
         inputProductName.setBounds(20, 650, 150, 30);
         inputProductName.setFont(new Font("Arial Black", Font.BOLD, 18));
+        inputProductName.setOpaque(true);
         
         label = new JLabel("Antal");
         label.setBounds(190, 625, 300, 30);
